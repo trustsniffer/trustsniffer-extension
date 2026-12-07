@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustSniffer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://trustsniffer.com/" target="_blank" rel="noopener">
+      <img src="../../icons/icon32.png" width="20" height="20" alt="" />
+      <span>TrustSniffer</span>
+    </a>
+    <div class="acct" id="acct" aria-live="polite">&nbsp;</div>
+  </header>
+  <div class="allow" id="allow" aria-live="polite">&nbsp;</div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true">This site</button>
+    <button role="tab" id="tab-wallet" aria-controls="panel-wallet" aria-selected="false">Wallet</button>
+    <button role="tab" id="tab-freeze" aria-controls="panel-freeze" aria-selected="false">Freezes</button>
+  </nav>
+
+  <main>
+    <section id="panel-site" role="tabpanel" aria-labelledby="tab-site"></section>
+    <section id="panel-wallet" role="tabpanel" aria-labelledby="tab-wallet" hidden>
+      <form id="walletForm" autocomplete="off">
+        <label for="walletInput">Ethereum or TRON address</label>
+        <input id="walletInput" type="text" spellcheck="false" placeholder="0x… or T…" maxlength="64" />
+        <div class="hint" id="walletHint"></div>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="btnSimple">Quick check (free)</button>
+        </div>
+      </form>
+      <div id="walletResult"></div>
+    </section>
+    <section id="panel-freeze" role="tabpanel" aria-labelledby="tab-freeze" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <a href="#" id="openOptions">Settings</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://trustsniffer.com/extension-privacy" target="_blank" rel="noopener">Privacy</a>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustSniffer settings</title>
+  <link rel="stylesheet" href="../popup/popup.css" />
+  <style>
+    body { width: auto; max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 24px 0 8px; }
+    .opt { display: flex; gap: 12px; align-items: flex-start; }
+    .opt input { margin-top: 3px; width: 18px; height: 18px; accent-color: #0ea5e9; }
+    ul.data { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 12px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <h1>TrustSniffer settings</h1>
+  <p class="sub">Both options are off until you turn them on. Each asks Chrome for one extra permission at that moment, and turning it off gives the permission back.</p>
+
+  <div class="card">
+    <label class="opt" for="warnRisky">
+      <input type="checkbox" id="warnRisky" />
+      <span><b>Warn me on sites rated Critical Risk</b><br />
+        <span class="sub">Downloads TrustSniffer's list of Critical Risk domains and checks each page you open against it <b>inside your browser</b>. The sites you visit are never sent to TrustSniffer. Chrome will ask for permission to see the address of your tabs.</span></span>
+    </label>
+    <div class="msg" id="warnMsg" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <label class="opt" for="freezeAlerts">
+      <input type="checkbox" id="freezeAlerts" />
+      <span><b>Notify me about new confirmed USDT freezes</b><br />
+        <span class="sub">Checks the public freeze tracker every 15 minutes and shows a notification when wallets TrustSniffer flagged in advance are frozen. Also tells you when an analysis you started is ready. Chrome will ask for permission to show notifications.</span></span>
+    </label>
+    <div class="msg" id="freezeMsg" aria-live="polite"></div>
+  </div>
+
+  <h2>Your API key</h2>
+  <div class="card" id="apiKeyBox">
+    <p class="sub" id="apiKeyIntro">This is your personal TrustSniffer API key. Use it from your own code to run website analyses, read reports and screen wallets. It uses the <b>same daily energy as your account</b>: each call costs exactly what the same check costs on the website, and reading a report is free. <a href="https://trustsniffer.com/developers" target="_blank" rel="noopener">API documentation</a></p>
+    <div id="apiKeyState" class="sub" aria-live="polite">Loading…</div>
+    <div id="apiKeyReveal" hidden>
+      <p class="sub" style="color:#fcd34d">Copy this key now. It is shown only once; if you lose it, create a new one.</p>
+      <div style="display:flex;gap:8px"><input id="apiKeyValue" readonly aria-label="Your new API key" style="flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid rgba(148,163,184,.3);background:#020617;color:#e5e7eb;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px" /><button id="apiKeyCopy" type="button" class="btn">Copy</button></div>
+    </div>
+    <button id="apiKeyCreate" type="button" class="btn" hidden>Create my API key</button>
+    <div class="msg" id="apiKeyMsg" aria-live="polite"></div>
+  </div>
+
+  <h2>What this extension sends, and when</h2>
+  <ul class="data">
+    <li>The address of the page you are on, <b>only when you open the popup</b>, to look up TrustSniffer's published verdict for that site.</li>
+    <li>That page's address again <b>only if you press Analyze</b>, to run an analysis on your TrustSniffer account.</li>
+    <li>A privacy-stripped copy of the current page and of up to ten of that site's main public pages (home, about, contact, terms, privacy, FAQ, legal) <b>only if you press "Analyze this page"</b> (offered when a site blocks TrustSniffer's own check). Those pages are read from your tab, on the same site only. Cookies, storage, form entries, hidden fields, emails, tokens and query strings are removed in your browser first; account and sign-in pages are never read, and any page that shows you signed in is left out.</li>
+    <li>A wallet address <b>only when you check one</b>.</li>
+    <li>Your existing TrustSniffer sign-in, so the website's allowance applies. The extension never sees or stores your password.</li>
+    <li>Your API key is created and shown <b>only when you press "Create my API key"</b>. The extension does not store it.</li>
+  </ul>
+  <p class="sub">Nothing is sold, shared with advertisers or used for anything else. Read the <a href="https://trustsniffer.com/extension-privacy" target="_blank" rel="noopener">extension privacy policy</a>.</p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
